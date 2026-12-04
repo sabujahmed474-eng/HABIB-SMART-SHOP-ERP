@@ -1,0 +1,201 @@
+
+<!-- PURCHASE MANAGEMENT -->
+<section id="purchase" style="display:none">
+
+ <div class="topbar">
+  <div>
+   <h2>🧾 Purchase Management</h2>
+   <p class="muted">Manage purchases, suppliers and stock</p>
+  </div>
+  <div class="admin">📦 Purchase Center</div>
+ </div>
+
+ <div class="panel">
+  <h3>➕ Create New Purchase</h3>
+
+  <div class="grid">
+   <div>
+    <label>Supplier Name</label>
+    <select id="purchaseSupplier" onchange="handlePurchaseSupplierChange()">
+     <option value="">Select Supplier</option>
+    </select>
+   </div>
+
+   <div>
+    <label>Supplier Mobile</label>
+    <input id="supplierMobile" placeholder="Mobile number" readonly>
+   </div>
+
+   <div>
+    <label>Purchase Date</label>
+    <input id="purchaseDate" type="date">
+   </div>
+  </div>
+
+  <hr style="border:0;border-top:1px solid #e2e8f0;margin:18px 0">
+
+  <h3>📦 Select Product</h3>
+
+  <div class="grid">
+   <div>
+    <label>Product</label>
+    <select id="purchaseProduct">
+     <option value="">Select Product</option>
+    </select>
+   </div>
+
+   <div>
+    <label>Quantity</label>
+    <input id="purchaseQuantity" type="number" min="1" value="1">
+   </div>
+
+   <div>
+    <label>Purchase Price (৳)</label>
+    <input id="purchaseUnitPrice" type="number" min="0" step="0.01">
+   </div>
+  </div>
+
+  <button class="primary" type="button" onclick="addPurchaseCart()">
+   ➕ Add Product
+  </button>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Product</th>
+      <th>Quantity</th>
+      <th>Unit Price</th>
+      <th>Total</th>
+      <th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="purchaseCartList">
+     <tr>
+      <td colspan="5" class="empty">No product added</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+
+  <div class="total-box">
+   <span>Grand Total</span>
+   <span class="sale-total" id="purchaseGrandTotal">৳ 0.00</span>
+  </div>
+
+  <div class="grid" style="margin-top:18px">
+   <div>
+    <label>Paid Amount (৳)</label>
+    <input
+     id="purchasePaid"
+     type="number"
+     min="0"
+     step="0.01"
+     value="0"
+     oninput="updatePurchaseSummary()"
+    >
+   </div>
+
+   <div>
+    <label>Due Amount (৳)</label>
+    <input id="purchaseDue" readonly value="0.00">
+   </div>
+  </div>
+
+  <button class="success" type="button" onclick="completePurchase()">
+   ✅ Complete Purchase
+  </button>
+
+  <button class="secondary" type="button" onclick="clearPurchaseCart()">
+   Clear Cart
+  </button>
+ </div>
+
+ <div class="panel">
+  <h3>📋 Purchase History</h3>
+
+  <input
+   id="purchaseSearch"
+   placeholder="🔍 Invoice অথবা Supplier দিয়ে খুঁজুন..."
+   oninput="renderPurchaseHistory()"
+  >
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
+
+   <div>
+    <label>From Date</label>
+    <input
+     type="date"
+     id="purchaseFromDate"
+     onchange="renderPurchaseHistory()"
+    >
+   </div>
+
+   <div>
+    <label>To Date</label>
+    <input
+     type="date"
+     id="purchaseToDate"
+     onchange="renderPurchaseHistory()"
+    >
+   </div>
+
+   <button
+    type="button"
+    class="secondary"
+    onclick="
+     document.getElementById('purchaseFromDate').value='';
+     document.getElementById('purchaseToDate').value='';
+     renderPurchaseHistory();
+    "
+   >
+    Clear Date
+   </button>
+
+   <div style="margin:12px 0">
+    <label>Individual Supplier History</label>
+    <select id="purchaseHistorySupplier" onchange="renderPurchaseHistory()">
+     <option value="">All Suppliers</option>
+    </select>
+   </div>
+
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
+    <button
+     type="button"
+     class="success"
+     onclick="exportSupplierPurchaseExcel()"
+    >
+     Export Excel
+    </button>
+
+    <button
+     type="button"
+     class="secondary"
+     onclick="exportSupplierPurchasePDF()"
+    >
+     Export PDF
+    </button>
+   </div>
+
+  </div>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Invoice</th>
+      <th>Date</th>
+      <th>Supplier</th>
+      <th>Total</th>
+      <th>Paid</th>
+      <th>Due</th>
+      <th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="purchaseHistory"></tbody>
+   </table>
+  </div>
+
+ </div>
+
+</section>

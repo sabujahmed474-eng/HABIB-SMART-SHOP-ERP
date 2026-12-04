@@ -1,0 +1,297 @@
+
+<!-- PRODUCTS -->
+<section id="products" style="display:none">
+
+ <div class="topbar">
+  <div>
+   <h2>📦 Product Management</h2>
+   <p class="muted">Add, search, edit and manage your products</p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3 id="formTitle">➕ Add New Product</h3>
+
+  <form id="productForm">
+   <div class="grid">
+    <div>
+     <label>Product Name</label>
+     <input id="name" required placeholder="পণ্যের নাম">
+    </div>
+
+    <div>
+     <label>Product Code</label>
+     <input id="code" required placeholder="পণ্যের কোড">
+    </div>
+
+    <div>
+     <label>Purchase Price (৳)</label>
+     <input id="purchasePrice" type="number" min="0" step="0.01" required>
+    </div>
+
+    <div>
+     <label>Selling Price (৳)</label>
+     <input id="selling" type="number" min="0" step="0.01" required>
+    </div>
+
+    <div>
+     <label>Quantity</label>
+     <input id="quantity" type="number" min="0" step="1" required>
+    </div>
+   </div>
+
+   <br>
+
+   <button class="primary" type="submit" id="submitBtn">
+    ➕ Add Product
+   </button>
+
+   <button class="secondary" type="button" id="cancelBtn"
+    onclick="cancelEdit()" style="display:none">
+    Cancel
+   </button>
+  </form>
+ </div>
+
+ <div class="panel">
+  <h3>Product List</h3>
+
+  <input id="search"
+   placeholder="🔍 পণ্যের নাম অথবা কোড দিয়ে খুঁজুন..."
+   oninput="renderProducts()">
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Product Name</th>
+      <th>Code</th>
+      <th>Purchase</th>
+      <th>Selling</th>
+      <th>Stock</th>
+      <th>Action</th>
+     </tr>
+    </thead>
+
+    <tbody id="productList"></tbody>
+   </table>
+  </div>
+ </div>
+
+
+ <!-- PRODUCT PURCHASE COST HISTORY REPORT -->
+ <div class="panel" id="productPurchaseCostReport">
+
+  <h3>📊 Product Purchase Cost History Report</h3>
+  <p class="muted">View product-wise purchase history and average cost.</p>
+
+  <div style="margin-bottom:22px;">
+
+   <label style="display:block; margin-bottom:8px; font-weight:600;">
+    Select Product (Search by Name / Code)
+   </label>
+
+   <div class="searchable-product-dropdown"
+    style="position:relative; width:100%; max-width:350px;">
+
+    <button
+     type="button"
+     id="purchaseCostDropdownButton"
+     onclick="showPurchaseCostProductOptions()"
+     style="
+      width:100%;
+      min-height:54px;
+      padding:0 17px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      cursor:pointer;
+      background:linear-gradient(145deg,#ffffff,#e5efff);
+      color:#243b63;
+      border:1px solid #b7cbea;
+      border-bottom:4px solid #8daed8;
+      border-radius:12px;
+      box-shadow:
+       0 5px 0 #b6cbe6,
+       0 8px 15px rgba(35,75,130,0.16),
+       inset 0 1px 2px rgba(255,255,255,0.95);
+      font-size:14px;
+      font-weight:700;
+      text-align:left;
+      transition:all 0.15s ease;
+     "
+     onmouseover="
+      this.style.background='linear-gradient(145deg,#f4f8ff,#dceaff)';
+      this.style.transform='translateY(-2px)';
+      this.style.boxShadow='0 7px 0 #9db8dc,0 11px 18px rgba(35,75,130,0.20)';
+     "
+     onmouseout="
+      this.style.background='linear-gradient(145deg,#ffffff,#e5efff)';
+      this.style.transform='translateY(0)';
+      this.style.boxShadow='0 5px 0 #b6cbe6,0 8px 15px rgba(35,75,130,0.16),inset 0 1px 2px rgba(255,255,255,0.95)';
+     "
+     onmousedown="
+      this.style.transform='translateY(3px)';
+      this.style.boxShadow='0 1px 0 #9db8dc,0 3px 7px rgba(35,75,130,0.12)';
+     "
+     onmouseup="
+      this.style.transform='translateY(-2px)';
+     "
+    >
+
+     <span style="display:flex;align-items:center;gap:11px;">
+      <span style="
+       font-size:21px;
+       filter:drop-shadow(0 2px 2px rgba(0,0,0,0.15));
+      ">📦</span>
+
+      <span id="purchaseCostDropdownText">
+       Select Product
+      </span>
+     </span>
+
+     <span style="
+      font-size:14px;
+      color:#4778b5;
+      text-shadow:0 1px 1px #ffffff;
+     ">▼</span>
+
+    </button>
+
+
+    <div
+     id="purchaseCostProductOptions"
+     style="
+      display:none;
+      position:absolute;
+      top:calc(100% + 6px);
+      left:0;
+      width:100%;
+      box-sizing:border-box;
+      background:white;
+      border:1px solid #d5dce5;
+      border-radius:10px;
+      box-shadow:0 8px 22px rgba(0,0,0,0.13);
+      z-index:99999;
+      padding:10px;
+     "
+    >
+
+     <div style="position:relative; margin-bottom:10px;">
+
+      <span style="
+       position:absolute;
+       left:13px;
+       top:50%;
+       transform:translateY(-50%);
+       font-size:17px;
+       color:#64748b;
+       pointer-events:none;
+      ">🔍</span>
+
+      <input
+       type="text"
+       id="purchaseCostProductSearch"
+       placeholder="পণ্যের নাম অথবা কোড লিখুন..."
+       autocomplete="off"
+       oninput="filterPurchaseCostProducts()"
+       style="
+        width:100%;
+        box-sizing:border-box;
+        padding:13px 12px 13px 42px;
+        border:1px solid #cbd5e1;
+        border-radius:9px;
+        background:#f8fafc;
+        color:#263445;
+        font-size:14px;
+        outline:none;
+        transition:0.2s;
+       "
+       onfocus="this.style.borderColor='#4385d1';this.style.background='#ffffff';this.style.boxShadow='0 0 0 3px rgba(67,133,209,0.12)'"
+       onblur="this.style.borderColor='#cbd5e1';this.style.background='#f8fafc';this.style.boxShadow='none'"
+      >
+
+     </div>
+
+     <div
+      id="purchaseCostProductList"
+      style="
+       max-height:220px;
+       overflow-y:auto;
+       color:#263445;
+      "
+     ></div>
+
+    </div>
+
+    <input type="hidden" id="purchaseCostProductSelect">
+
+   </div>
+  </div>
+
+
+  <div class="grid" style="gap:15px;">
+
+   <div class="panel"
+    style="border-radius:12px; border:1px solid #dbeafe;
+    box-shadow:0 3px 12px rgba(0,0,0,0.05); padding:18px;">
+    <label>Total Purchase Quantity</label>
+    <h3 id="costReportTotalQty">0</h3>
+   </div>
+
+   <div class="panel"
+    style="border-radius:12px; border:1px solid #d1fae5;
+    box-shadow:0 3px 12px rgba(0,0,0,0.05); padding:18px;">
+    <label>Total Purchase Cost</label>
+    <h3 id="costReportTotalCost">৳0.00</h3>
+   </div>
+
+   <div class="panel"
+    style="border-radius:12px; border:1px solid #e9d5ff;
+    box-shadow:0 3px 12px rgba(0,0,0,0.05); padding:18px;">
+    <label>Average Purchase Cost</label>
+    <h3 id="costReportAverageCost">৳0.00</h3>
+   </div>
+
+   <div class="panel"
+    style="border-radius:12px; border:1px solid #fed7aa;
+    box-shadow:0 3px 12px rgba(0,0,0,0.05); padding:18px;">
+    <label>Last Purchase Cost</label>
+    <h3 id="costReportCurrentAvg">৳0.00</h3>
+   </div>
+
+  </div>
+
+  <br>
+
+  <h3>Purchase History</h3>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Supplier Name</th>
+      <th>Invoice Number</th>
+      <th>Date</th>
+      <th>Quantity</th>
+      <th>Unit Cost</th>
+      <th>Total Cost</th>
+     </tr>
+    </thead>
+
+    <tbody id="productPurchaseCostHistory">
+     <tr>
+      <td colspan="6" class="empty">
+       Select a product to view purchase history.
+      </td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+
+ </div>
+ <!-- END PRODUCT PURCHASE COST HISTORY REPORT -->
+
+</section>
+<!-- END PRODUCTS -->

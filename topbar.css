@@ -1,0 +1,139 @@
+/* GLOBAL SMART TOPBAR */
+
+.topbar{
+  position:relative;
+  display:flex !important;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:25px !important;
+  padding:18px 22px !important;
+  border-radius:18px !important;
+  background:linear-gradient(120deg,#ffffff,#eaf2ff,#f1edff) !important;
+  border:1px solid rgba(37,99,235,.16) !important;
+  box-shadow:0 8px 22px rgba(30,64,175,.12) !important;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+
+.topbar h2{
+  margin:0 0 7px !important;
+  color:#173b78 !important;
+  font-size:23px;
+  font-weight:900;
+}
+
+.topbar .muted{
+  color:#64748b !important;
+  font-size:13px;
+}
+
+.topbar .admin{
+  position:relative;
+  z-index:2;
+  background:linear-gradient(120deg,#2563eb,#6845dc) !important;
+  color:white !important;
+  padding:12px 18px !important;
+  border-radius:12px !important;
+  box-shadow:0 5px 14px rgba(37,99,235,.25);
+  font-weight:800;
+}
+
+/* HABIB ERP GLOBAL SMART TOPBAR */
+
+.topbar{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:18px 22px !important;
+  margin-bottom:20px !important;
+  border-radius:18px !important;
+  background:linear-gradient(120deg,#ffffff,#edf4ff,#f1edff) !important;
+  border:1px solid rgba(37,99,235,.14) !important;
+  box-shadow:0 6px 16px rgba(30,64,175,.09),
+             0 12px 28px rgba(15,23,42,.07) !important;
+  overflow:hidden;
+  transition:all .3s ease;
+}
+
+.topbar::after{
+  content:"";
+  position:absolute;
+  width:170px;
+  height:170px;
+  right:-65px;
+  top:-105px;
+  border-radius:50%;
+  background:linear-gradient(135deg,
+    rgba(59,130,246,.13),
+    rgba(124,58,237,.13));
+  pointer-events:none;
+}
+
+.topbar h2{
+  margin:0 !important;
+  color:#173b78 !important;
+  font-size:23px;
+  font-weight:900;
+}
+
+.topbar .muted{
+  color:#64748b !important;
+  font-size:12px;
+  font-weight:600;
+  margin-top:6px;
+}
+
+.topbar .admin{
+  position:relative;
+  z-index:1;
+  padding:10px 16px;
+  border-radius:12px;
+  background:linear-gradient(120deg,#2563eb,#6845dc);
+  color:white !important;
+  font-weight:800;
+  box-shadow:0 5px 13px rgba(37,99,235,.25);
+}
+
+.topbar img{
+  border-radius:13px;
+  padding:5px;
+  background:white;
+  box-shadow:0 5px 14px rgba(30,64,175,.13);
+}
+
+@media(max-width:500px){
+  .topbar{
+    padding:13px !important;
+    gap:9px;
+  }
+
+  .topbar h2{
+    font-size:18px;
+  }
+
+  .topbar .muted{
+    font-size:10px;
+  }
+
+  .topbar .admin{
+    padding:8px 10px;
+    font-size:11px;
+  }
+}
+
+/* PREMIUM COMMON TOPBAR BACKGROUND */
+
+#commonTopBar{
+  background:linear-gradient(120deg,#e8efff 0%,#ffffff 50%,#eee9ff 100%) !important;
+  border:1px solid rgba(99,102,241,.20) !important;
+  border-radius:18px !important;
+  padding:14px 20px !important;
+  margin-bottom:20px !important;
+  box-shadow:0 8px 24px rgba(37,64,175,.12) !important;
+  backdrop-filter:blur(12px);
+  position:relative;
+  overflow:hidden;
+}

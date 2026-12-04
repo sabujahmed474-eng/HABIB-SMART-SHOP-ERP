@@ -1,0 +1,125 @@
+/* PAYMENT DROPDOWN */
+
+.payment-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.payment-dropdown summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #334155;
+  list-style: none;
+}
+
+.payment-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.payment-dropdown summary::after {
+  content: "▾";
+  float: right;
+}
+
+.payment-dropdown[open] summary {
+  border-color: #6366f1;
+}
+
+.payment-options {
+  margin-top: 6px;
+  padding: 12px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.payment-options label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.payment-options input {
+  accent-color: #4f46e5;
+}
+
+.payment-input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border-left: 4px solid #6366f1;
+}
+
+/* SERVICE PAYMENT GRID */
+
+.service-payment-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+ gap:12px;
+ margin:15px 0;
+}
+
+.service-payment-card{
+ background:#f8fafc;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ padding:10px;
+}
+
+.service-payment-card label{
+ display:block;
+ font-weight:600;
+ margin-bottom:6px;
+}
+
+.service-payment-card input{
+ width:100%;
+ box-sizing:border-box;
+}
+
+/* SERVICE FORM GRID */
+
+.service-form-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:15px;
+ align-items:start;
+}
+
+.service-form-grid label{
+ display:block;
+ margin-bottom:6px;
+}
+
+.service-form-grid input,
+.service-form-grid select,
+.service-form-grid textarea{
+ width:100%;
+ box-sizing:border-box;
+}
+
+@media(max-width:768px){
+ .service-form-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+}
+
+@media(max-width:480px){
+ .service-form-grid{
+  grid-template-columns:1fr;
+ }
+}

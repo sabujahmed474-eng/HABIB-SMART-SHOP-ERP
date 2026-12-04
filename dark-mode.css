@@ -1,0 +1,101 @@
+
+/* HABIB ERP - DARK MODE */
+
+body.dark-mode{
+  background:#0f172a !important;
+  color:#e2e8f0 !important;
+}
+
+body.dark-mode .main{
+  background:#0f172a !important;
+}
+
+body.dark-mode .panel,
+body.dark-mode .card{
+  background:#1e293b !important;
+  color:#e2e8f0 !important;
+  border-color:#334155 !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.25) !important;
+}
+
+body.dark-mode .card h3,
+body.dark-mode .muted,
+body.dark-mode .small{
+  color:#cbd5e1 !important;
+}
+
+body.dark-mode .topbar,
+body.dark-mode #commonTopBar{
+  background:linear-gradient(120deg,#1e293b,#263653,#302b50) !important;
+  border-color:#475569 !important;
+  color:#ffffff !important;
+}
+
+body.dark-mode #dashboard .welcome{
+  background:linear-gradient(120deg,#172554,#1d4ed8,#4c1d95) !important;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea{
+  background:#1e293b !important;
+  color:#ffffff !important;
+  border-color:#475569 !important;
+}
+
+body.dark-mode th{
+  background:#263653 !important;
+  color:#e2e8f0 !important;
+}
+
+body.dark-mode td{
+  color:#e2e8f0 !important;
+  border-color:#334155 !important;
+}
+
+body.dark-mode .total-box{
+  background:#263653 !important;
+  color:#ffffff !important;
+}
+
+/* DASHBOARD - FIRST 8 CARDS TITLE IMPROVEMENT */
+
+#dashboard .cards .card:not(:nth-last-child(-n+4)) h3{
+  font-size:16px !important;
+  font-weight:700 !important;
+  line-height:1.5 !important;
+  color:#334155;
+  margin-bottom:8px;
+}
+
+/* DARK MODE - ALL DASHBOARD CARD TITLES */
+
+body.dark-mode #dashboard .cards .card h3{
+  color:#ffffff !important;
+}
+
+/* DARK MODE - PREMIUM CARD FORMULA */
+
+body.dark-mode #dashboard .cards .card .card-formula{
+  color:#cbd5e1 !important;
+}
+
+/* DARK MODE - LAST 4 PREMIUM CARDS TEXT */
+
+body.dark-mode #dashboard .cards .card:nth-last-child(-n+4) h3{
+  color:#172554 !important;
+}
+
+body.dark-mode #dashboard .cards .card:nth-last-child(-n+4) .number{
+  color:#0f172a !important;
+}
+
+body.dark-mode #dashboard .cards .card:nth-last-child(-n+4) .card-formula{
+  color:#334155 !important;
+}
+
+/* DARK MODE - DASHBOARD PAGE TITLE */
+
+body.dark-mode #dashboard h2{
+  color:#ffffff !important;
+}

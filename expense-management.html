@@ -1,0 +1,186 @@
+
+<!-- EXPENSE MANAGEMENT -->
+<section id="expenses" style="display:none">
+
+ <div class="topbar">
+  <div>
+   <h2>💰 Expense Management</h2>
+   <p class="muted">Record and manage all business expenses</p>
+  </div>
+  <div class="admin">💰 Expense Center</div>
+ </div>
+
+ <div class="panel">
+  <h3 id="expenseFormTitle">➕ Add New Expense</h3>
+
+  <form id="expenseForm">
+   <!-- RAW MATERIAL FORM -->
+   <div id="rawMaterialForm" style="display:none;">
+    <div class="grid">
+     <div>
+      <label>Material Name</label>
+      <input type="text" id="rawMaterialName" placeholder="Material Name">
+     </div>
+     <div>
+      <label>Date</label>
+      <input type="date" id="rawMaterialDate">
+     </div>
+     <div>
+      <label>Quantity</label>
+      <input type="number" id="rawMaterialQuantity" min="0.01" step="0.01" placeholder="Quantity">
+     </div>
+     <div>
+      <label>Unit</label>
+      <select id="rawMaterialUnit">
+       <option value="">Select Unit</option>
+       <option value="pcs">Pcs</option>
+       <option value="kg">Kg</option>
+       <option value="gram">Gram</option>
+       <option value="litre">Litre</option>
+       <option value="meter">Meter</option>
+       <option value="feet">Feet</option>
+       <option value="packet">Packet</option>
+       <option value="other">Other</option>
+      </select>
+     </div>
+     <div>
+      <label>Unit Price (৳)</label>
+      <input type="number" id="rawMaterialUnitPrice" min="0" step="0.01" placeholder="Unit Price">
+     </div>
+     <div>
+      <label>Total Price (৳)</label>
+      <input type="number" id="rawMaterialTotalPrice" readonly placeholder="Auto Calculate">
+     </div>
+    </div>
+   </div>
+
+   <div class="grid">
+    <div>
+     <label>Expense Name</label>
+     <input id="expenseName" required placeholder="e.g. Electricity Bill">
+    </div>
+    <div>
+     <label>Expense Category</label>
+     <select id="expenseCategory" required>
+      <option value="" selected>Select Category</option>
+      <option value="Raw Material">Raw Material</option>
+      <option value="Shop Rent">Shop Rent</option>
+      <option value="Electricity Bill">Electricity Bill</option>
+      <option value="Employee Salary">Employee Salary</option>
+      <option value="Transport">Transport</option>
+      <option value="Internet Bill">Internet Bill</option>
+      <option value="Maintenance">Maintenance</option>
+      <option value="Other">Other</option>
+     </select>
+    </div>
+    <div>
+     <label>Amount (৳)</label>
+     <input id="expenseAmount" type="number" min="0.01" step="0.01" required placeholder="Enter amount">
+    </div>
+    <div>
+     <label>Expense Date</label>
+     <input id="expenseDate" type="date" required>
+    </div>
+    <div>
+     <label>Description</label>
+     <input id="expenseDescription" placeholder="Optional details">
+    </div>
+   </div>
+
+   <br>
+
+   <button class="primary" type="submit" id="expenseSubmitBtn">
+    ➕ Add Expense
+   </button>
+
+   <button class="secondary" type="button"
+    id="expenseCancelBtn"
+    onclick="cancelExpenseEdit()"
+    style="display:none">
+    Cancel
+   </button>
+  </form>
+ </div>
+
+ <div class="panel">
+  <h3>📊 Total Business Expenses</h3>
+  <h2 id="totalExpenseAmount">৳ 0.00</h2>
+ </div>
+
+ <!-- RAW MATERIAL HISTORY -->
+ <div class="panel">
+  <h3>🧰 Raw Material History</h3>
+
+  <div class="grid">
+   <div>
+    <label>Search Material</label>
+    <input type="text" id="rawMaterialSearch" placeholder="Search material...">
+   </div>
+   <div>
+    <label>Date Filter</label>
+    <select id="rawMaterialDateFilter">
+     <option value="all">All History</option>
+     <option value="today">Today</option>
+     <option value="thisMonth">This Month</option>
+     <option value="lastMonth">Last Month</option>
+     <option value="custom">Custom Date Range</option>
+    </select>
+   </div>
+   <div id="rawMaterialCustomDates" style="display:none;">
+    <label>From Date</label>
+    <input type="date" id="rawMaterialFromDate">
+    <label>To Date</label>
+    <input type="date" id="rawMaterialToDate">
+   </div>
+  </div>
+
+  <button class="primary" type="button" onclick="renderRawMaterialHistory()">
+   🔍 Search
+  </button>
+
+  <h3 id="rawMaterialHistoryTotal">Total: ৳ 0.00</h3>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>SL</th>
+      <th>Date</th>
+      <th>Material Name</th>
+      <th>Quantity</th>
+      <th>Unit Price</th>
+      <th>Total Price</th>
+      <th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="rawMaterialHistoryList"></tbody>
+   </table>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>📋 Expense History</h3>
+
+  <input id="expenseSearch"
+   placeholder="🔍 Search expense..."
+   oninput="renderExpenses()">
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>SL</th>
+      <th>Date</th>
+      <th>Expense Name</th>
+      <th>Category</th>
+      <th>Amount</th>
+      <th>Description</th>
+      <th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="expenseList"></tbody>
+   </table>
+  </div>
+ </div>
+
+</section>

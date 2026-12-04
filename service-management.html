@@ -1,0 +1,107 @@
+
+<!-- SERVICE MANAGEMENT -->
+<section id="services" style="display:none">
+
+ <div class="panel">
+  <h2>🛠️ Service Management</h2>
+  <p class="muted">Customer & Service Management</p>
+ </div>
+
+ <div class="panel">
+  <h3>👤 Customer Information</h3>
+
+  <div class="service-form-grid">
+   <div>
+    <label>আগের Customer নির্বাচন করুন</label>
+    <select id="serviceCustomerSelect">
+     <option value="">-- Select Existing Customer --</option>
+    </select>
+   </div>
+
+   <div>
+    <label>Customer Name</label>
+    <input type="text" id="serviceCustomer" placeholder="Customer Name">
+   </div>
+
+   <div>
+    <label>Mobile Number</label>
+    <input type="text" id="serviceCustomerMobile" placeholder="Mobile Number">
+   </div>
+
+   <div>
+    <label>Customer Address</label>
+    <textarea id="serviceCustomerAddress" placeholder="Customer Address"></textarea>
+   </div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>🔧 Service Information</h3>
+
+  <div class="service-form-grid">
+   <div>
+    <label>Service Date</label>
+    <input type="date" id="serviceDate">
+   </div>
+
+   <div>
+    <label>Service Details</label>
+    <textarea id="serviceDetails" placeholder="Service Details লিখুন"></textarea>
+   </div>
+
+   <div>
+    <label>Service Quantity</label>
+    <input type="number" id="serviceQuantity" min="1" value="1">
+   </div>
+
+   <div>
+    <label>Service Charge (প্রতি ইউনিট)</label>
+    <input type="number" id="serviceCharge" min="0" placeholder="Service Charge">
+   </div>
+
+   <div>
+    <label>Discount</label>
+    <input type="number" id="serviceDiscount" min="0" value="0" placeholder="Discount">
+   </div>
+  </div>
+
+  <div class="service-payment-section">
+   <h4>💳 Payment Information</h4>
+
+   <div class="service-form-grid">
+    <div>
+     <label>Select Payment Methods</label>
+
+     <details class="payment-dropdown">
+      <summary>Select Payment Methods</summary>
+
+      <div class="payment-options">
+       <label><input type="checkbox" class="service-payment-method" value="cash"> Cash</label>
+       <label><input type="checkbox" class="service-payment-method" value="bkash"> bKash</label>
+       <label><input type="checkbox" class="service-payment-method" value="nagad"> Nagad</label>
+       <label><input type="checkbox" class="service-payment-method" value="bank"> Bank</label>
+       <label><input type="checkbox" class="service-payment-method" value="card"> Card</label>
+      </div>
+     </details>
+    </div>
+
+    <div>
+     <label>Raw Material Cost (Internal Expense)</label>
+     <input type="number" id="serviceMaterialCost" min="0" placeholder="কাঁচামালের মোট খরচ">
+    </div>
+   </div>
+
+   <div id="servicePaymentInputs" class="service-payment-grid"></div>
+
+   <button class="primary" onclick="addService()">
+    💾 Save Service
+   </button>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>📋 Service History</h3>
+  <div id="serviceHistory">No Services Found</div>
+ </div>
+
+</section>

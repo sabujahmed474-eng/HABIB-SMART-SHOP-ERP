@@ -1,0 +1,80 @@
+
+/* SUPPLIER SUMMARY DESIGN */
+
+.supplier-summary-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:14px;
+ margin:15px 0;
+}
+
+.supplier-summary-card{
+ border:1px solid #d5dce5;
+ border-radius:12px;
+ padding:17px;
+ background:#ffffff;
+ box-shadow:0 2px 7px rgba(0,0,0,0.05);
+ transition:0.2s;
+}
+
+.supplier-summary-card:hover{
+ border-color:#64748b;
+ box-shadow:0 4px 12px rgba(0,0,0,0.10);
+}
+
+.supplier-summary-label{
+ font-size:13px;
+ color:#64748b;
+ font-weight:600;
+ margin-bottom:10px;
+}
+
+.supplier-summary-tag{
+ display:inline-block;
+ font-size:10px;
+ font-weight:700;
+ color:#dc2626;
+ background:#fee2e2;
+ border:1px solid #fecaca;
+ border-radius:20px;
+ padding:3px 9px;
+ margin-left:6px;
+ vertical-align:middle;
+ letter-spacing:0.3px;
+}
+
+.supplier-summary-value{
+ font-size:20px;
+ font-weight:700;
+ color:#1e293b;
+}
+
+.supplier-summary-card.closing{
+ background:#fff1f2;
+ border:2px solid #dc2626;
+}
+
+.supplier-summary-card.closing .supplier-summary-value{
+ color:#dc2626;
+}
+
+@media(max-width:700px){
+ .supplier-summary-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+ }
+
+ .supplier-summary-card{
+  padding:12px;
+ }
+
+ .supplier-summary-value{
+  font-size:16px;
+ }
+}
+
+@media(max-width:380px){
+ .supplier-summary-grid{
+  grid-template-columns:1fr;
+ }
+}

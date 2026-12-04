@@ -1,0 +1,215 @@
+/* SIDEBAR AND MAIN LAYOUT */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 245px;
+    height: 100vh;
+    background: linear-gradient(180deg, #101d46, #172554);
+    color: white;
+    padding: 24px 15px;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    padding: 10px;
+    margin-bottom: 28px;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+.nav-title {
+    font-size: 11px;
+    color: #94a3b8;
+    padding: 12px;
+}
+
+.nav {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 5px 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #dbeafe;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.nav:hover,
+.nav.active {
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+    color: white;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 28px;
+    min-height: 100vh;
+}
+
+
+/* MODERN 3D GLASS SIDEBAR */
+
+.sidebar{
+  background:linear-gradient(160deg,#07152f 0%,#102b55 55%,#241b50 100%) !important;
+  border-right:1px solid rgba(255,255,255,.12) !important;
+  box-shadow:8px 0 30px rgba(0,0,0,.22) !important;
+  backdrop-filter:blur(18px);
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(147,197,253,.45) transparent;
+}
+
+/* LOGO AREA */
+.sidebar .logo{
+  border-bottom:1px solid rgba(255,255,255,.15) !important;
+  margin-bottom:15px !important;
+}
+
+.sidebar .logo img{
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.25));
+}
+
+/* SECTION TITLE */
+.sidebar .nav-title{
+  color:#93c5fd !important;
+  font-size:11px !important;
+  font-weight:800 !important;
+  letter-spacing:1.4px;
+  padding:14px 18px 8px !important;
+  opacity:.9;
+}
+
+/* MENU BUTTONS */
+.sidebar .nav{
+  display:flex;
+  align-items:center;
+  width:calc(100% - 20px) !important;
+  margin:5px 10px !important;
+  padding:12px 15px !important;
+  border:1px solid transparent !important;
+  border-radius:12px !important;
+  background:rgba(255,255,255,.055) !important;
+  color:#dbeafe !important;
+  font-size:14px;
+  font-weight:600;
+  text-align:left;
+  cursor:pointer;
+  transition:all .25s ease;
+  box-shadow:0 3px 8px rgba(0,0,0,.12);
+}
+
+/* HOVER EFFECT */
+.sidebar .nav:hover{
+  background:linear-gradient(100deg,rgba(37,99,235,.42),rgba(124,58,237,.35)) !important;
+  border-color:rgba(147,197,253,.3) !important;
+  color:#ffffff !important;
+  transform:translateX(4px);
+  box-shadow:0 7px 16px rgba(0,0,0,.22);
+}
+
+/* ACTIVE MENU */
+.sidebar .nav.active{
+  background:linear-gradient(105deg,#2563eb,#6d4aff) !important;
+  color:#ffffff !important;
+  border:1px solid rgba(255,255,255,.25) !important;
+  box-shadow:
+    0 5px 14px rgba(37,99,235,.35),
+    inset 0 1px 1px rgba(255,255,255,.25) !important;
+  font-weight:800;
+}
+
+/* ACTIVE HOVER */
+.sidebar .nav.active:hover{
+  transform:translateX(4px);
+  box-shadow:0 8px 20px rgba(37,99,235,.4) !important;
+}
+
+/* KEYBOARD FOCUS */
+.sidebar .nav:focus-visible{
+  outline:2px solid #93c5fd;
+  outline-offset:2px;
+}
+
+/* SIDEBAR MOBILE RESPONSIVE */
+
+@media(max-width:900px){
+
+  .sidebar{
+    position:relative !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    padding:12px 8px !important;
+    border-right:none !important;
+    border-bottom:1px solid rgba(255,255,255,.15) !important;
+    box-shadow:0 8px 22px rgba(0,0,0,.18) !important;
+  }
+
+  .sidebar .logo{
+    margin-bottom:10px !important;
+  }
+
+  .sidebar .logo img{
+    max-width:170px !important;
+    height:85px !important;
+  }
+
+  .sidebar .nav{
+    display:inline-flex !important;
+    width:auto !important;
+    max-width:100%;
+    margin:4px !important;
+    padding:10px 13px !important;
+    font-size:13px !important;
+    vertical-align:middle;
+  }
+
+  .sidebar .nav:hover,
+  .sidebar .nav.active:hover{
+    transform:translateY(-2px);
+  }
+
+  .sidebar .nav-title{
+    display:none !important;
+  }
+
+  .main{
+    margin-left:0 !important;
+    padding:15px !important;
+    min-width:0;
+  }
+}
+
+/* SMALL MOBILE */
+@media(max-width:500px){
+
+  .sidebar{
+    padding:8px 5px !important;
+  }
+
+  .sidebar .logo img{
+    max-width:145px !important;
+    height:75px !important;
+  }
+
+  .sidebar .nav{
+    padding:9px 11px !important;
+    margin:3px !important;
+    font-size:12px !important;
+    border-radius:10px !important;
+  }
+
+  .main{
+    padding:10px !important;
+  }
+}
+                

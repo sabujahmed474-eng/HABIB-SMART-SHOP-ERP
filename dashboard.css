@@ -1,0 +1,141 @@
+
+/* DASHBOARD LAST 4 CARDS DESIGN */
+
+.cards .card:nth-last-child(-n+4){
+ grid-column:span 2;
+ min-width:0;
+}
+
+.cards .card:nth-last-child(-n+4) h3{
+ font-size:15px;
+ line-height:1.5;
+}
+
+.cards .card:nth-last-child(-n+4) .number{
+ font-size:27px;
+ line-height:1.4;
+ overflow-wrap:anywhere;
+}
+
+@media(max-width:900px){
+ .cards{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+
+ .cards .card:nth-last-child(-n+4){
+  grid-column:span 1;
+ }
+}
+
+@media(max-width:500px){
+ .cards .card:nth-last-child(-n+4){
+  grid-column:span 1;
+ }
+
+ .cards{
+  grid-template-columns:1fr;
+ }
+}
+
+/* FIX DASHBOARD CARD GRID */
+
+#dashboard .cards{
+ display:grid !important;
+ grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+ gap:18px !important;
+ width:100%;
+}
+
+#dashboard .cards .card{
+ min-width:0 !important;
+ width:100% !important;
+}
+
+@media(max-width:900px){
+ #dashboard .cards{
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+ }
+}
+
+@media(max-width:500px){
+ #dashboard .cards{
+  grid-template-columns:1fr !important;
+ }
+}
+
+/* SPACE BETWEEN WELCOME BOX AND DASHBOARD CARDS */
+
+#dashboard .welcome{
+ margin-bottom:25px !important;
+}
+
+/* PREMIUM DASHBOARD WELCOME BOX */
+
+#dashboard .welcome{
+ background:linear-gradient(120deg,#1e40af 0%,#2563eb 50%,#6d4aff 100%) !important;
+ color:#ffffff !important;
+ padding:30px !important;
+ border:1px solid rgba(255,255,255,.2);
+ border-radius:18px !important;
+ box-shadow:0 10px 25px rgba(37,99,235,.22) !important;
+ margin-bottom:25px !important;
+}
+
+#dashboard .welcome h2{
+ color:#ffffff !important;
+ font-weight:800 !important;
+}
+
+#dashboard .welcome p{
+ color:#e0eaff !important;
+}
+
+/* FORCE PREMIUM COLORS - LAST 4 CARDS */
+
+.cards .card:nth-last-child(4){
+ background:linear-gradient(135deg,#fff0c9,#ffd58a) !important;
+}
+
+.cards .card:nth-last-child(3){
+ background:linear-gradient(135deg,#d7fbe5,#91e9b5) !important;
+}
+
+.cards .card:nth-last-child(2){
+ background:linear-gradient(135deg,#dceaff,#a9caff) !important;
+}
+
+.cards .card:nth-last-child(1){
+ background:linear-gradient(135deg,#f0ddff,#d4b3ff) !important;
+}
+
+.cards .card:nth-last-child(-n+4){
+ border-radius:20px;
+ box-shadow:0 8px 22px rgba(30,41,59,.15);
+}
+
+/* LAST 4 CARDS FORMULA */
+
+.cards .card:nth-last-child(-n+4) .card-formula{
+ display:block;
+ margin-top:12px;
+ padding-top:10px;
+ border-top:1px solid rgba(30,41,59,.18);
+ color:#425875;
+ font-size:12px;
+ font-weight:600;
+ line-height:1.6;
+}
+
+/* 3D ICON - LAST 4 CARDS */
+
+.cards .card:nth-last-child(-n+4) .card-3d-icon{
+ position:absolute;
+ top:15px;
+ right:18px;
+ font-size:42px;
+ line-height:1;
+ filter:drop-shadow(0 7px 5px rgba(0,0,0,.22));
+ transform:translateY(0) rotate(-8deg);
+ transition:all .3s ease;
+ z-index:2;
+}

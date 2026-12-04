@@ -1,0 +1,103 @@
+
+<!-- PROFIT LOSS REPORT -->
+<section id="reports" style="display:none">
+
+ <div class="topbar">
+  <div>
+   <h2>📊 Profit & Loss Report</h2>
+   <p class="muted">Daily, Monthly & Yearly Business Report</p>
+  </div>
+  <div class="admin">📈 Financial Report</div>
+ </div>
+
+ <div class="panel">
+  <h3>🔎 Select Report Period</h3>
+
+  <div class="grid">
+   <div>
+    <label>Report Type</label>
+    <select id="reportType">
+     <option value="daily">Daily Report</option>
+     <option value="monthly">Monthly Report</option>
+     <option value="yearly">Yearly Report</option>
+    </select>
+   </div>
+
+   <div>
+    <label>Select Date</label>
+    <input type="date" id="reportDate">
+   </div>
+  </div>
+
+  <br>
+
+  <button class="primary" onclick="generateProfitLossReport()">
+   📊 Generate Report
+  </button>
+
+  <button class="success" onclick="printProfitLossReport()">
+   🖨️ Print Report
+  </button>
+
+  <button class="primary" onclick="downloadProfitLossPDF()">
+   📄 Download PDF
+  </button>
+ </div>
+
+ <div class="panel" id="profitLossPrintArea">
+  <div id="profitLossPrintHeader" class="profit-loss-print-header" style="display:none;">
+   <img id="profitLossPrintLogo" src=""
+    style="max-width:90px;max-height:90px;object-fit:contain;">
+
+   <h2 id="profitLossPrintShopName">Shop Name</h2>
+
+   <p id="profitLossPrintAddress"></p>
+   <p id="profitLossPrintContact"></p>
+
+   <h2>PROFIT & LOSS REPORT</h2>
+   <hr>
+  </div>
+
+  <h3 id="reportPeriodLabel">Profit & Loss Summary</h3>
+
+  <div class="cards profit-loss-cards">
+
+   <div class="card blue">
+    <div class="card-3d-icon">💰</div>
+    <h3>Total Sales</h3>
+    <div class="number" id="reportSales">৳ 0.00</div>
+    <small class="card-formula">Total Recorded Sales</small>
+   </div>
+
+   <div class="card orange">
+    <div class="card-3d-icon">📦</div>
+    <h3>Cost of Goods Sold</h3>
+    <div class="number" id="reportCost">৳ 0.00</div>
+    <small class="card-formula">Total Cost of Goods Sold</small>
+   </div>
+
+   <div class="card green">
+    <div class="card-3d-icon">📈</div>
+    <h3>Gross Profit</h3>
+    <div class="number" id="reportGrossProfit">৳ 0.00</div>
+    <small class="card-formula">Total Sales − Cost of Goods Sold</small>
+   </div>
+
+   <div class="card red">
+    <div class="card-3d-icon">💸</div>
+    <h3>Total Expenses</h3>
+    <div class="number" id="reportExpenses">৳ 0.00</div>
+    <small class="card-formula">Total Recorded Expenses</small>
+   </div>
+
+   <div class="card blue">
+    <div class="card-3d-icon">🏆</div>
+    <h3>Net Profit / Loss</h3>
+    <div class="number" id="reportNetProfit">৳ 0.00</div>
+    <small class="card-formula">Gross Profit − Total Expenses</small>
+   </div>
+
+  </div>
+ </div>
+
+</section>

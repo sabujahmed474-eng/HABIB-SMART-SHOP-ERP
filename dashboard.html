@@ -1,0 +1,186 @@
+
+<!-- COMMON TOP BAR -->
+<div id="commonTopBar" style="
+ display:flex;
+ justify-content:flex-end;
+ align-items:center;
+ gap:10px;
+ padding:10px 0 18px;
+ margin-bottom:10px;
+">
+
+ <button
+  type="button"
+  onclick="showPage('admin',this)"
+  class="primary"
+  style="
+   background:#2563eb;
+   padding:10px 20px;
+   border-radius:9px;
+ ">
+  👤 Admin Panel
+ </button>
+
+ <button
+  type="button"
+  onclick="logoutUser()"
+  class="primary"
+  style="
+   background:#dc3545;
+   padding:10px 20px;
+   border-radius:9px;
+ ">
+  🚪 Logout
+ </button>
+
+ <button
+  type="button"
+  onclick="toggleTheme()"
+  id="themeToggleBtn"
+  style="
+   background:#334155;
+   color:white;
+   padding:10px 16px;
+   border:0;
+   border-radius:9px;
+   font-weight:bold;
+ ">
+  🌙 Dark Mode
+ </button>
+</div>
+<!-- END COMMON TOP BAR -->
+
+
+<!-- DASHBOARD -->
+<section id="dashboard" style="display:none">
+
+ <div class="topbar">
+  <div style="
+   display:flex;
+   align-items:center;
+   gap:12px;
+  ">
+
+   <img src="habib-logo1.png"
+        alt="Habib Logo"
+        style="
+         width:65px;
+         height:65px;
+         object-fit:contain;
+        ">
+
+   <div>
+    <h2 style="margin:0;color:#1e3a8a;">
+     Dashboard
+    </h2>
+
+    <div class="muted">
+     HABIB SMART SHOP MANAGEMENT
+    </div>
+   </div>
+
+  </div>
+ </div>
+
+ <div class="welcome">
+  <h2>স্বাগতম Habib Smart Shop-এ!</h2>
+  <p>আপনার ব্যবসার সকল কার্যক্রম পরিচালনা করুন এক জায়গা থেকে।</p>
+ </div>
+
+ <div class="cards">
+
+  <div class="card blue">
+   <h3>📦 Total Products</h3>
+   <div class="number" id="totalProducts">0</div>
+   <small class="card-formula">Total Registered Products</small>
+  </div>
+
+  <div class="card green">
+   <h3>💵 Today's Sales</h3>
+   <div class="number" id="todaySales">৳ 0.00</div>
+   <small class="card-formula">Sum of Today's Sales</small>
+  </div>
+
+  <div class="card orange">
+   <h3>📊 Total Stock</h3>
+   <div class="number" id="totalStock">0</div>
+   <small class="card-formula">Current Available Stock</small>
+  </div>
+
+  <div class="card red">
+   <h3>⚠️ Due Amount</h3>
+   <div class="number" id="totalDue">৳ 0.00</div>
+   <small class="card-formula">Total Unpaid Sales</small>
+  </div>
+
+  <div class="card blue">
+   <h3>💰 Total Sales</h3>
+   <div class="number" id="totalSales">৳ 0.00</div>
+   <small class="card-formula">Sum of All Sales</small>
+  </div>
+
+  <div class="card red">
+   <h3>💸 Total Expenses</h3>
+   <div class="number" id="dashboardExpenses">৳ 0.00</div>
+   <small class="card-formula">Sum of All Expenses</small>
+  </div>
+
+  <div class="card green">
+   <h3>📈 Gross Profit</h3>
+   <div class="number" id="grossProfit">৳ 0.00</div>
+   <small class="card-formula">Total Sales − Total Cost</small>
+  </div>
+
+  <div class="card blue">
+   <h3>💰 Net Profit</h3>
+   <div class="number" id="netProfit">৳ 0.00</div>
+   <small class="card-formula">Gross Profit − Total Expenses</small>
+  </div>
+
+  <div class="card orange">
+   <div class="card-3d-icon">📦</div>
+   <h3>পারচেজ ইনভেস্টমেন্ট</h3>
+   <div class="number" id="purchaseInvestment">৳ 0.00</div>
+   <small class="card-formula">Total Purchase Amount</small>
+  </div>
+
+  <div class="card green">
+   <div class="card-3d-icon">🔧</div>
+   <h3>মোট সার্ভিস প্রফিট</h3>
+   <div class="number" id="totalServiceProfit">৳ 0.00</div>
+   <small class="card-formula">Service Income − Material Cost</small>
+  </div>
+
+  <div class="card orange">
+   <div class="card-3d-icon">🧰</div>
+   <h3>মোট র-ম্যাটেরিয়াল কস্ট</h3>
+   <div class="number" id="totalServiceMaterialCost">৳ 0.00</div>
+   <small class="card-formula">Total Service Material Cost</small>
+  </div>
+
+  <div class="card orange">
+   <div class="card-3d-icon">🧰</div>
+   <h3>এই মাসের Raw Material Cost</h3>
+   <div class="number" id="monthlyRawMaterialCost">৳ 0.00</div>
+   <small class="card-formula">Current Month's Material Cost</small>
+  </div>
+
+ </div>
+
+ <div class="panel">
+  <h3>Quick Overview</h3>
+  <p class="muted">
+   আপনার পণ্যের হিসাব দেখতে Product Management নির্বাচন করুন।
+  </p>
+
+  <button class="primary" onclick="showPage('products')">
+   📦 Manage Products
+  </button>
+
+  <button class="success" onclick="showPage('sales')">
+   🛒 New Sale
+  </button>
+ </div>
+
+</section>
+<!-- END DASHBOARD -->

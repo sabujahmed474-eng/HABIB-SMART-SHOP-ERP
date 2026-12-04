@@ -1,0 +1,44 @@
+
+body{
+ font-family:Arial;
+ padding:25px;
+ color:#222;
+}
+
+h2{
+ text-align:center;
+ color:#263b80;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin-top:20px;
+}
+
+th,td{
+ border:1px solid #ccc;
+ padding:9px;
+ text-align:left;
+}
+
+th{
+ background:#263b80;
+ color:white;
+}
+
+.summary{
+ display:flex;
+ gap:15px;
+ margin-top:20px;
+}
+
+.summary div{
+ padding:15px;
+ background:#eee;
+ flex:1;
+}
+
+@media print{
+ button{display:none;}
+}

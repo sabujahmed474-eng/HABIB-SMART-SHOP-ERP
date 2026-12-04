@@ -1,0 +1,122 @@
+
+<!-- SALES MANAGEMENT -->
+<section id="sales" style="display:none">
+ <div class="topbar">
+  <div>
+   <h2>🛒 Sales Management</h2>
+   <p class="muted">Create sales, receive payments and manage sales history</p>
+  </div>
+  <div class="admin">💰 Sales Center</div>
+ </div>
+
+ <div class="panel">
+  <h3>➕ Create New Sale</h3>
+  <div class="grid">
+   
+<div>
+ <label>Select Existing Customer</label>
+ <select id="saleCustomerSelect" onchange="selectSaleCustomer()">
+  <option value="">Select Customer (Optional)</option>
+ </select>
+</div>
+
+<div>
+ <label>Customer Name</label>
+ <input id="saleCustomer" placeholder="Customer name">
+</div>
+
+<div>
+ <label>Mobile Number</label>
+ <input id="saleCustomerMobile" placeholder="Customer mobile number">
+</div>
+
+<div>
+ <label>Customer Address</label>
+ <input id="saleCustomerAddress" placeholder="Customer address">
+</div>
+
+   <div><label>Sale Date</label><input id="saleDate" type="date"></div>
+  </div>
+
+  <hr style="border:0;border-top:1px solid #e2e8f0;margin:18px 0">
+  <h3>📦 Select Product</h3>
+
+  <div class="grid">
+   <div><label>Product</label><select id="saleProduct"><option value="">Select a product</option></select></div>
+   <div><label>Available Stock</label><input id="availableStock" readonly placeholder="Available quantity"></div>
+   <div><label>Quantity</label><input id="saleQuantity" type="number" min="1" step="1" value="1"></div>
+   <div><label>Unit Selling Price (৳)</label><input id="salePrice" type="number" min="0" step="0.01"></div>
+  </div>
+
+  <button class="primary" type="button" onclick="addToCart()">➕ Add to Cart</button>
+<select id="saleProduct"><option value="">Select a product</option></select>  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Product</th><th>Quantity</th><th>Unit Price</th><th>Total</th><th>Action</th></tr></thead>
+    <tbody id="cartList"><tr><td colspan="5" class="empty">কোনো পণ্য যোগ করা হয়নি</td></tr></tbody>
+   </table>
+  </div>
+
+  
+<div class="total-box">
+ <span>Subtotal</span>
+ <span id="cartSubtotal">৳ 0.00</span>
+</div>
+
+<div class="total-box">
+ <span>Grand Total</span>
+ <span class="sale-total" id="cartTotal">৳ 0.00</span>
+</div>
+
+
+<div class="grid" style="margin-top:18px">
+
+ <div>
+  <label>Discount (৳)</label>
+  <input id="discountAmount" type="number" min="0" step="0.01" value="0" oninput="updateSaleSummary()">
+ </div>
+
+ <div>
+  <label>Payment Method</label>
+  <details class="payment-dropdown">
+   <summary>Select More Payment Methods</summary>
+   <div class="payment-options">
+    <label><input type="checkbox" value="Cash" onchange="renderPaymentInputs()"> Cash</label>
+    <label><input type="checkbox" value="bKash" onchange="renderPaymentInputs()"> bKash</label>
+    <label><input type="checkbox" value="Nagad" onchange="renderPaymentInputs()"> Nagad</label>
+    <label><input type="checkbox" value="Bank" onchange="renderPaymentInputs()"> Bank</label>
+    <label><input type="checkbox" value="Card" onchange="renderPaymentInputs()"> Card</label>
+    <label><input type="checkbox" value="Rocket" onchange="renderPaymentInputs()"> Rocket</label>
+   </div>
+  </details>
+ </div>
+
+ <div id="paymentInputs" style="grid-column:1/-1"></div>
+
+ <div>
+  <label>Total Paid (৳)</label>
+  <input id="paidAmount" type="number" readonly value="0.00">
+ </div>
+
+ <div>
+  <label>Due Amount (৳)</label>
+  <input id="dueAmount" readonly value="0.00">
+ </div>
+
+</div>
+
+
+  <button class="success" type="button" onclick="completeSale()">✅ Complete Sale</button>
+  <button class="secondary" type="button" onclick="clearCart()">Clear Cart</button>
+ </div>
+
+ <div class="panel">
+  <h3>📋 Sales History</h3>
+  <input id="salesSearch" placeholder="🔍 Invoice অথবা Customer দিয়ে খুঁজুন..." oninput="renderSalesHistory()">
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Total</th><th>Paid</th><th>Due</th><th>Action</th></tr></thead>
+    <tbody id="salesHistory"></tbody>
+   </table>
+  </div>
+ </div>
+</section>

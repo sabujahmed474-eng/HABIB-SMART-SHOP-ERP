@@ -1,0 +1,243 @@
+
+<!-- SUPPLIERS MANAGEMENT -->
+<section id="suppliers" style="display:none">
+
+ <div class="topbar">
+  <div>
+   <h2>🏬 Suppliers Management</h2>
+   <p class="muted">Add, search, edit and manage your suppliers</p>
+  </div>
+  <div class="admin">🏬 Supplier Center</div>
+ </div>
+
+ <!-- SUPPLIER FORM -->
+ <div class="panel">
+  <h3 id="supplierFormTitle">➕ Add New Supplier</h3>
+
+  <form id="supplierForm">
+   <div class="grid">
+
+    <div>
+     <label>Supplier Name</label>
+     <input id="supplierName" required placeholder="Supplier name">
+    </div>
+
+    <div>
+     <label>Mobile Number</label>
+     <input id="supplierMobileInput" placeholder="Mobile number">
+    </div>
+
+    <div>
+     <label>Address</label>
+     <input id="supplierAddress" placeholder="Supplier address">
+    </div>
+
+    <div>
+     <label>Opening Balance (Previous Due)</label>
+     <input
+      type="number"
+      id="supplierOpeningBalance"
+      min="0"
+      value="0"
+      placeholder="Previous due amount">
+    </div>
+
+   </div>
+
+   <br>
+
+   <button class="primary" type="submit" id="supplierSubmitBtn">
+    ➕ Add Supplier
+   </button>
+
+   <button
+    class="secondary"
+    type="button"
+    id="supplierCancelBtn"
+    onclick="cancelSupplierEdit()"
+    style="display:none">
+    Cancel
+   </button>
+
+  </form>
+ </div>
+
+ <!-- SUPPLIER LIST -->
+ <div class="panel">
+  <h3>📋 Supplier List</h3>
+
+  <input
+   id="supplierSearch"
+   placeholder="🔍 Search by supplier name or mobile..."
+   oninput="renderSuppliers()">
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>SL</th>
+      <th>Supplier Name</th>
+      <th>Mobile</th>
+      <th>Address</th>
+      <th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="supplierList"></tbody>
+   </table>
+  </div>
+ </div>
+
+ <!-- SUPPLIER PAYMENT FORM -->
+ <div class="panel">
+  <h3>💰 Supplier Payment</h3>
+
+  <div class="grid">
+   <div>
+    <label>Select Supplier</label>
+    <select id="supplierPaymentSupplier">
+     <option value="">Select Supplier</option>
+    </select>
+   </div>
+
+   <div>
+    <label>Payment Date</label>
+    <input type="date" id="supplierPaymentDate">
+   </div>
+
+   <div>
+    <label>Payment Amount</label>
+    <input
+     type="number"
+     id="supplierPaymentAmount"
+     min="0"
+     placeholder="Enter Amount">
+   </div>
+
+   <div>
+    <label>Payment Method</label>
+    <select id="supplierPaymentMethod">
+     <option value="Cash">Cash</option>
+     <option value="Bank">Bank</option>
+     <option value="bKash">bKash</option>
+     <option value="Nagad">Nagad</option>
+    </select>
+   </div>
+  </div>
+
+  <div style="margin-top:12px">
+   <label>Note</label>
+   <input
+    type="text"
+    id="supplierPaymentNote"
+    placeholder="Optional note">
+  </div>
+
+  <button
+   type="button"
+   class="primary"
+   onclick="saveSupplierPayment()">
+   Save Payment
+  </button>
+ </div>
+
+ <!-- SUPPLIER STATEMENT -->
+ <div class="panel">
+  <h3>📊 Supplier Statement</h3>
+
+  <div>
+   <label>Select Supplier</label>
+   <select
+    id="supplierStatementSupplier"
+    onchange="renderSupplierStatement()">
+    <option value="">Select Supplier</option>
+   </select>
+  </div>
+
+  <div class="grid" style="margin-top:12px">
+   <div>
+    <label>From Date</label>
+    <input
+     type="date"
+     id="supplierStatementFrom"
+     onchange="renderSupplierStatement()">
+   </div>
+
+   <div>
+    <label>To Date</label>
+    <input
+     type="date"
+     id="supplierStatementTo"
+     onchange="renderSupplierStatement()">
+   </div>
+  </div>
+
+  <div id="supplierStatementSummary" style="margin-top:15px">
+   Supplier নির্বাচন করুন।
+  </div>
+
+  <h4>Payment History</h4>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Date</th>
+      <th>Amount</th>
+      <th>Method</th>
+      <th>Note</th>
+     </tr>
+    </thead>
+    <tbody id="supplierStatementHistory"></tbody>
+   </table>
+  </div>
+ </div>
+
+ <!-- SUPPLIER PRODUCT CATALOG -->
+ <div class="panel">
+  <h3>📦 Supplier Product Catalog</h3>
+
+  <div class="grid">
+   <div>
+    <label>Select Supplier</label>
+    <select
+     id="catalogSupplier"
+     onchange="renderSupplierCatalog()">
+     <option value="">Select Supplier</option>
+    </select>
+   </div>
+
+   <div>
+    <label>Select Product</label>
+    <select id="catalogProduct">
+     <option value="">Select Product</option>
+    </select>
+   </div>
+  </div>
+
+  <button
+   class="primary"
+   type="button"
+   onclick="addSupplierCatalogProduct()">
+   ➕ Add Product to Supplier
+  </button>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>SL</th>
+      <th>Product Name</th>
+      <th>Product Code</th>
+      <th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="supplierCatalogList">
+     <tr>
+      <td colspan="4" class="empty">Select a Supplier</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+
+</section>

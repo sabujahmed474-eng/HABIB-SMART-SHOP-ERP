@@ -1,0 +1,45 @@
+/* PAYMENT RECEIPT DESIGN */
+
+body{
+ font-family:Arial,sans-serif;
+ padding:30px;
+ color:#222;
+}
+
+.receipt{
+ max-width:550px;
+ margin:auto;
+ border:1px solid #ccc;
+ padding:25px;
+}
+
+h2{
+ text-align:center;
+ margin-bottom:5px;
+}
+
+.center{
+ text-align:center;
+}
+
+hr{
+ border:1px dashed #999;
+ margin:20px 0;
+}
+
+.line{
+ display:flex;
+ justify-content:space-between;
+ margin:12px 0;
+}
+
+.amount{
+ font-size:22px;
+ font-weight:bold;
+}
+
+@media print{
+ button{
+  display:none;
+ }
+}
